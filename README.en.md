@@ -1,10 +1,29 @@
 # MamorAI for Wazuh
 
+**A free, open-source AI security operations console. Paired with Wazuh, AI helps you run your EDR / SIEM operations.**
+
 [日本語](README.md)
 
-> **The Wazuh edition has reached a stable milestone.**
-> New feature work has moved to the next MamorAI, a separate codebase that does not use Wazuh.
-> This edition stays available, and bug and security fixes are made as needed.
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE) ![Wazuh 4.14](https://img.shields.io/badge/Wazuh-4.14-3A56F0) ![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-E95420) ![UI: Japanese](https://img.shields.io/badge/UI-Japanese-555)
+
+- **Free**: open source under AGPL-3.0. One `sudo ./install.sh` on a fresh Ubuntu builds Wazuh (the free SIEM / XDR) and MamorAI together
+- **AI investigates**: AI looks into alerts and vulnerabilities and proposes fixes
+- **Humans decide**: isolation, blocking, updates and reboots run **only after a human approves** (human-in-the-loop), with a kill switch
+- **See it**: attack sources on a world map, plus evidence for Japan's SCS supply-chain security rating (★3 / ★4)
+
+> This Wazuh edition is a **stable release you can keep using for free**. Bug and security fixes continue.
+> New features are developed in the next MamorAI, an agent-based edition that does not use Wazuh (a separate codebase).
+
+## Quick start
+
+```bash
+git clone https://github.com/sentakuc7/mamorai.git && cd mamorai
+sudo ./install.sh
+```
+
+See [Install](#install) for requirements (Ubuntu Server 26.04, 4 vCPU, 8 GB RAM or more) and options.
+
+## Overview
 
 MamorAI is an AI-assisted operations console that runs on top of [Wazuh](https://wazuh.com/), the open-source SIEM / XDR.
 The AI investigates Wazuh alerts and vulnerabilities and proposes actions; **only actions a human approves** are executed on hosts.
@@ -69,7 +88,7 @@ Tested on:
 ## Install
 
 ```bash
-git clone <this repository> mamorai && cd mamorai
+git clone https://github.com/sentakuc7/mamorai.git mamorai && cd mamorai
 sudo ./install.sh                          # interactive, 10 steps (checks → Wazuh → Docker → MamorAI → finishing)
 ```
 

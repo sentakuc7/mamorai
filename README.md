@@ -1,10 +1,29 @@
 # MamorAI（Wazuh 版）
 
+**無料・オープンソースの AI セキュリティ運用コンソール。Wazuh と組み合わせて、EDR / SIEM の運用を AI が手伝います。**
+
 [English](README.en.md)
 
-> **Wazuh 版はここで一区切りの安定版です。**
-> 新しい機能の開発は、Wazuh を使わない次の MamorAI（別の作り）に移りました。
-> この Wazuh 版は引き続き公開・利用でき、不具合やセキュリティの修正は必要に応じて行います。
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE) ![Wazuh 4.14](https://img.shields.io/badge/Wazuh-4.14-3A56F0) ![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-E95420) ![UI: Japanese](https://img.shields.io/badge/UI-Japanese-555)
+
+- **無料**：AGPL-3.0 のオープンソース。まっさらな Ubuntu に `sudo ./install.sh` ひとつで、Wazuh（無料の SIEM / XDR）と MamorAI をまとめて構築
+- **AI が調べる**：アラートや脆弱性を AI が日本語で調べ、対処案を出す
+- **人が決める**：隔離・遮断・更新・再起動は、**人が承認したものだけ**を実行（human-in-the-loop）。緊急停止つき
+- **見える**：攻撃元を世界地図で可視化。SCS 評価制度（★3・★4）の自己評価の根拠づくりも
+
+> この Wazuh 版は、**無料で使い続けられる安定版**です。不具合やセキュリティの修正は続けます。
+> 新しい機能は、Wazuh を使わないエージェント型の次期 MamorAI（別の作り）で開発しています。
+
+## すぐ試す
+
+```bash
+git clone https://github.com/sentakuc7/mamorai.git && cd mamorai
+sudo ./install.sh
+```
+
+必要なもの（Ubuntu Server 26.04・4 vCPU・メモリ 8GB 以上）と細かいオプションは「[インストール](#インストール)」を参照してください。
+
+## 概要
 
 MamorAI は、オープンソースの SIEM / XDR である [Wazuh](https://wazuh.com/) の上で動く、AI 付きの運用コンソールです。
 Wazuh のアラートや脆弱性を AI が調べて対処案を出し、**人が承認したものだけ**をホストに実行します。
@@ -68,7 +87,7 @@ Wazuh のアラートや脆弱性を AI が調べて対処案を出し、**人�
 ## インストール
 
 ```bash
-git clone <このリポジトリ> mamorai && cd mamorai
+git clone https://github.com/sentakuc7/mamorai.git mamorai && cd mamorai
 sudo ./install.sh                         # 対話式。全 10 段階（事前チェック → Wazuh → Docker → MamorAI → 仕上げ）
 ```
 
